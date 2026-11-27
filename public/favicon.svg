@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="an-grad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#120a1c" />
+  <rect x="1" y="1" width="62" height="62" rx="17" stroke="url(#an-grad)" stroke-opacity="0.45" stroke-width="2" />
+  <text
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="url(#an-grad)"
+    font-family="Manrope, system-ui, -apple-system, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="-0.5"
+  >
+    AN
+  </text>
+</svg>

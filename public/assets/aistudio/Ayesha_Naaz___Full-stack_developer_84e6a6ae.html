@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayesha Naaz | Full-stack developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a1c;--s:rgba(255,255,255,.05);--b:rgba(255,255,255,.1);--t:#f4edfa;--m:#a99bbd;--p:#f472b6;--v:#8b5cf6;--g:linear-gradient(135deg,#f472b6,#8b5cf6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--t);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(18,10,28,.8);backdrop-filter:blur(14px);z-index:30}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+main,nav,footer{position:relative;z-index:1}
+section{padding:88px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:500;margin-bottom:32px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(18,10,28,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--b)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:14px;color:var(--m)}
+nav ul a:hover{color:var(--t)}
+.logo{font-weight:600;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;font:500 14px Inter,sans-serif;border:1px solid var(--b);background:var(--s);color:var(--t);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--g);border-color:transparent;box-shadow:0 8px 28px rgba(244,114,182,.28)}
+.btn:hover{box-shadow:0 8px 28px rgba(139,92,246,.4)}
+:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+.hero{overflow:hidden;min-height:min(760px,90svh);display:flex;align-items:center;position:relative;padding:48px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:13px;color:var(--p);border:1px solid var(--b);background:var(--s);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(40px,6.5vw,72px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(24px);animation:up .8s forwards;animation-delay:calc(var(--i)*.12s)}
+.sub{color:var(--m);max-width:480px;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.soc{display:flex;gap:10px;align-items:center}
+.soc a{width:40px;height:40px;border-radius:50%;border:1px solid var(--b);display:grid;place-items:center;font-size:12px;color:var(--m);transition:.2s}
+.soc a:hover{color:var(--t);border-color:var(--p)}
+.st{margin-left:12px;font-size:13px;color:var(--m);display:flex;align-items:center;gap:8px}
+.st i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.pt{position:relative;aspect-ratio:1;max-width:440px;margin-left:auto;width:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:drift 12s ease-in-out infinite alternate}
+.b1{inset:8% 4% 4% 12%;background:var(--v)}
+.b2{width:55%;height:55%;right:0;bottom:0;background:var(--p);animation-delay:-5s}
+.ring{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(244,114,182,.5);translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-10px)}
+.ph{position:absolute;inset:12%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid var(--b);display:grid;place-items:center;text-align:center;color:var(--m);font-size:13px;backdrop-filter:blur(6px);translate:calc(var(--px,0)*14px) calc(var(--py,0)*14px)}
+.chip{position:absolute;padding:8px 16px;border-radius:14px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid var(--b);backdrop-filter:blur(12px);animation:bob 5s ease-in-out infinite;translate:calc(var(--px,0)*24px) calc(var(--py,0)*24px)}
+.c1{top:6%;right:-2%}.c2{left:-4%;top:48%;animation-delay:-2s}.c3{right:4%;bottom:6%;animation-delay:-3.5s}
+.mq{overflow:hidden;padding:14px 0;border-block:1px solid var(--b);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq+.mq{border-top:0}
+.tr{display:flex;gap:44px;width:max-content;animation:left 32s linear infinite}
+.mq:nth-of-type(2) .tr{animation-duration:46s}
+.mq:hover .tr{animation-play-state:paused}
+.lg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--m);filter:grayscale(1);opacity:.75;transition:.3s}
+.lg:hover{filter:none;opacity:1;color:var(--t)}
+.lg b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;border:1px solid var(--b)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;border:1px solid var(--b);border-radius:20px;background:var(--s);padding:14px;transition:transform .15s,border-color .2s}
+.card:hover{border-color:rgba(244,114,182,.5)}
+.img{aspect-ratio:16/10;border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(244,114,182,.25));display:grid;place-items:center;align-content:center;gap:6px;color:var(--m);font-size:13px;margin-bottom:14px}
+.card h3{font-size:18px;font-weight:500}
+.card p{font-size:14px;color:var(--m);margin:4px 0 12px}
+.card a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.arr{position:absolute;right:26px;bottom:20px;color:var(--p)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--b);color:var(--m)}
+.ab{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.av{aspect-ratio:1;border-radius:28px;border:1px solid var(--b);background:linear-gradient(160deg,rgba(139,92,246,.3),rgba(244,114,182,.15));display:grid;place-items:center;color:var(--m);font-size:13px}
+.ab p{color:var(--m);max-width:540px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{border:1px solid var(--b);background:var(--s);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:22px;font-weight:600}
+.stat span{font-size:12px;color:var(--m)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:16px}
+.tile{position:relative;overflow:hidden;border:1px solid var(--b);border-radius:20px;background:var(--s);padding:24px;transition:border-color .2s}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(244,114,182,.2),transparent 70%);opacity:0;transition:opacity .3s}
+.tile:hover{border-color:rgba(244,114,182,.4)}
+.tile:hover::before{opacity:1}
+.tile>*{position:relative}
+.big{grid-column:span 2;grid-row:span 2}
+.wide{grid-column:span 2}
+.tile small{font-size:13px;color:var(--p)}
+.tile h3{font-size:20px;font-weight:500;margin:6px 0}
+.tile p{font-size:14px;color:var(--m)}
+.num{font-size:72px;font-weight:600;line-height:1;margin:20px 0 10px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ct p{color:var(--m);margin-bottom:16px}
+.fm{display:flex;flex-direction:column;gap:12px}
+.fm input,.fm textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--b);background:var(--s);color:var(--t);font:400 15px Inter,sans-serif}
+.fm textarea{min-height:120px;resize:vertical}
+.fm .btn{align-self:flex-start}
+footer{border-top:1px solid var(--b);padding:28px 0;color:var(--m);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.dot,.rg,.glow{display:none;position:fixed;top:0;left:0;pointer-events:none;border-radius:50%}
+.on .dot,.on .rg,.on .glow{display:block}
+.on,.on a,.on button{cursor:none}
+.dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--p);z-index:99}
+.rg{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(244,114,182,.6);z-index:99;transition:width .2s,height .2s,margin .2s,background .2s}
+.rg.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(244,114,182,.12)}
+.glow{width:520px;height:520px;margin:-260px 0 0 -260px;background:radial-gradient(circle,rgba(139,92,246,.22),transparent 65%);z-index:0}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes drift{to{transform:translate(18px,-14px) scale(1.08)}}
+@keyframes left{to{transform:translateX(-50%)}}
+@media(max-width:820px){nav ul{display:none}.hero .wrap,.ab,.ct,.grid3{grid-template-columns:1fr}.pt{margin:0 auto;max-width:340px}.bento{grid-template-columns:1fr 1fr}.big,.wide{grid-column:span 2}.big{grid-row:auto}.head{flex-direction:column;align-items:start}section{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w,.rv{opacity:1;transform:none}.tr{animation:none!important}}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--g);z-index:40}
+h1 .shim{background:linear-gradient(90deg,#f472b6,#8b5cf6,#f472b6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s forwards,sh 4s linear infinite;animation-delay:calc(var(--i)*.12s),0s}
+.pt{--R:185px}
+.orb{position:absolute;inset:0;animation:spin 28s linear infinite}
+.orb span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--b);backdrop-filter:blur(10px);display:grid;place-items:center;transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1))}
+.orb svg{animation:spin 28s linear infinite reverse}
+.chat{max-width:720px;border:1px solid var(--b);border-radius:24px;background:var(--s);backdrop-filter:blur(12px);padding:20px}
+.log{min-height:170px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px}
+.me{align-self:flex-end;background:var(--g);color:#fff}
+.ai{background:rgba(255,255,255,.07)}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.pt{--R:140px}}
+</style>
+</head>
+<body>
+<div class="prog" id="pg"></div><div class="dot"></div><div class="rg"></div><div class="glow"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top">AN</a>
+<ul><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#ask">Ask me</a></li><li><a href="#experience">Education and experience</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn mag" href="#contact">Let’s connect</a>
+</div></nav>
+<main id="top">
+<section class="hero"><canvas id="net"></canvas><div class="wrap">
+<div>
+<span class="tag">Full-stack developer with GenAI skills</span>
+<h1><span class="w" style="--i:1">I</span> <span class="w" style="--i:2">build</span> <span class="w" style="--i:3">apps</span> <span class="w" style="--i:4">that</span><br><span class="w serif shim" style="--i:6">think.</span></h1>
+<p class="sub">I build full-stack apps with the MERN stack, Next.js and TypeScript, and add AI features with LLM APIs, LangGraph and OCR.</p>
+<div class="cta"><a class="btn pri mag" href="#projects">View my work</a><a class="btn mag" href="#">Download resume</a></div>
+<div class="soc"><a href="#" aria-label="GitHub">GH</a><a href="#" aria-label="LinkedIn">in</a><a href="#contact" aria-label="Email">@</a><span class="st"><i></i>Open to opportunities</span></div>
+</div>
+<div class="pt">
+<div class="blob b1"></div><div class="blob b2"></div><div class="ring"></div>
+<div class="ph">Your photo or avatar<br>goes here</div><div class="orb" id="orb"></div>
+<span class="chip c1">Full-stack</span><span class="chip c2">GenAI</span><span class="chip c3">9.92 CGPA</span>
+</div>
+</div></section>
+
+<div class="mq" aria-label="Technologies I use"><div class="tr"></div></div>
+<div class="mq" aria-hidden="true"><div class="tr"></div></div>
+
+<section id="projects"><div class="wrap">
+<div class="head"><h2>Things I’ve <span class="serif grad">built</span></h2></div>
+<div class="grid3 rv">
+<article class="card"><div class="img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>Sample image</div><h3><a href="#projects">Smart Restaurant SaaS</a></h3><p>Short description goes here.</p><div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div><span class="arr">↗</span></article>
+<article class="card"><div class="img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>Sample image</div><h3><a href="#projects">Project two</a></h3><p>Short description goes here.</p><div class="tags"><span>Tech</span><span>Tech</span></div><span class="arr">↗</span></article>
+<article class="card"><div class="img"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>Sample image</div><h3><a href="#projects">Project three</a></h3><p>Short description goes here.</p><div class="tags"><span>Tech</span><span>Tech</span></div><span class="arr">↗</span></article>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap ab rv">
+<div class="av">Photo or avatar</div>
+<div>
+<h2>A developer who <span class="serif grad">ships</span> AI features</h2>
+<p>I’m a full-stack developer who builds web apps with the MERN stack, Next.js and TypeScript, and adds AI to them with LLM APIs, LangGraph agents and OCR. I recently finished my B.Tech in Computer Science and I’m looking for a full-stack or GenAI role where I can build real products.</p>
+<div class="stats"><div class="stat"><b>9.92</b><span>B.Tech CGPA</span></div><div class="stat"><b>MERN</b><span>and Next.js</span></div><div class="stat"><b>GenAI</b><span>LLMs and agents</span></div></div>
+</div>
+</div></section>
+
+<section id="ask"><div class="wrap"><h2>Ask me <span class="serif grad">anything</span></h2>
+<div class="chat rv"><div class="log" id="log" aria-live="polite"></div><div class="qs" id="qs"></div></div></div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Education and <span class="serif grad">experience</span></h2>
+<div class="bento rv">
+<div class="tile big"><small>Education</small><div class="num grad">9.92</div><h3>B.Tech in Computer Science Engineering</h3><p>Chaitanya Deemed to be University, Warangal. 2022 to 2026.</p></div>
+<div class="tile wide"><small>Internship</small><h3>AI virtual internship</h3><p>Hands-on work with LLMs and AI tools.</p></div>
+<div class="tile wide"><small>Now</small><h3>AI content creator and prompt engineer</h3><p>Working with generative AI tools every day.</p></div>
+<div class="tile wide"><small>Skills</small><h3>Python, DSA and machine learning</h3><p>Backed by projects in ML and generative AI.</p></div>
+<div class="tile wide"><small>Next</small><h3>Full-stack or GenAI developer role</h3><p>Open to startups and larger companies.</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap ct rv">
+<div><h2>Let’s build something <span class="serif grad">meaningful.</span></h2><p>I’m open to full-stack and GenAI roles. Send a message and I’ll reply soon.</p><p>your@email.com<br>Hyderabad, India</p></div>
+<div class="fm"><input id="fn" placeholder="Your name" aria-label="Your name"><input id="fe" placeholder="Your email" aria-label="Your email"><textarea id="fmsg" placeholder="Your message" aria-label="Your message"></textarea><button class="btn pri mag" type="button" id="send">Send message</button></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ayesha Naaz</span><span>Built with Next.js-ready components</span></div></footer>
+
+<script>
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=[[["React","#61DAFB","M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"],["Next.js","#ffffff","M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"],["TypeScript","#3178C6","M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"],["Node.js","#5FA04E","M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"],["MongoDB","#47A248","M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"],["Python","#4B8BBE","M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"],["LangGraph","#2dd4bf","M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"],["Git","#F05032","M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"],["Tailwind CSS","#06B6D4","M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"],["Flask","#ffffff","M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"],["FastAPI","#009688","M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"],["Vercel","#ffffff","m12 1.608 12 20.784H0Z"]],[["Express","#ffffff","M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"],["JavaScript","#F7DF1E","M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"],["HTML5","#E34F26","M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"],["CSS","#1572B6","M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"],["Docker","#2496ED","M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"],["GitHub","#ffffff","M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"],["Figma","#F24E1E","M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"]]];
+document.querySelectorAll('.tr').forEach((t,i)=>{const x=R[i].map(([n,c,d])=>`<div class="lg"><svg viewBox="0 0 24 24" width="30" height="30" fill="${c}"><path d="${d}"/></svg>${n}</div>`).join('');t.innerHTML=x+x+x+x});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.getElementById('send').onclick=()=>{const g=id=>document.getElementById(id).value;location.href='mailto:your@email.com?subject='+encodeURIComponent('Portfolio message from '+g('fn'))+'&body='+encodeURIComponent(g('fmsg')+'\n\n'+g('fe'))};
+const orb=document.getElementById('orb');
+['React','TypeScript','Python','Node.js','MongoDB','Next.js'].forEach((n,i)=>{const t=R[0].find(r=>r[0]===n);orb.insertAdjacentHTML('beforeend',`<span style="--a:${i*60}deg"><svg viewBox="0 0 24 24" width="24" height="24" fill="${t[1]}"><path d="${t[2]}"/></svg></span>`)});
+const pg=document.getElementById('pg');
+addEventListener('scroll',()=>{pg.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+const cv=document.getElementById('net'),cx=cv.getContext('2d');let W,H,P=[],mx=-999,my=-999;
+function rs(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;P=Array.from({length:Math.round(W*H/15000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+rs();addEventListener('resize',rs);
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+(function dr(){cx.clearRect(0,0,W,H);for(const p of P){if(!rm){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.fillStyle='rgba(244,114,182,.7)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill()}
+for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){cx.strokeStyle=`rgba(139,92,246,${.4*(1-d/110)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+const m=Math.hypot(a.x-mx,a.y-my);if(m<170){cx.strokeStyle=`rgba(244,114,182,${.6*(1-m/170)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}}
+requestAnimationFrame(dr)})();
+const QA=[["What can you build?","Full-stack web apps with the MERN stack, Next.js and TypeScript, with AI features built in, such as LLM assistants, LangGraph agents and OCR."],["What’s your tech stack?","React, Next.js, TypeScript, Node.js, Express and MongoDB on the app side, and Python with LangGraph and LLM APIs on the AI side."],["Tell me about your studies","I finished my B.Tech in Computer Science Engineering at Chaitanya Deemed to be University, Warangal, with a 9.92 CGPA."],["Are you open to work?","Yes. I’m looking for full-stack and GenAI developer roles at startups or larger companies."]];
+const log=document.getElementById('log'),qs=document.getElementById('qs');
+function say(c,t,ty){const d=document.createElement('div');d.className='msg '+c;log.appendChild(d);if(!ty||rm){d.textContent=t;return}let i=0;const v=setInterval(()=>{d.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(v)},16)}
+say('ai','Hi, I’m the assistant on Ayesha’s portfolio. Pick a question below.');
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.className='btn';b.textContent=q;b.onclick=()=>{say('me',q);setTimeout(()=>say('ai',a,1),350)};qs.appendChild(b)});
+if(fine&&!rm){
+document.documentElement.classList.add('on');
+const dot=document.querySelector('.dot'),rg=document.querySelector('.rg'),gl=document.querySelector('.glow');
+let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y;
+addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x}px,${y}px)`});
+(function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;gx+=(x-gx)*.06;gy+=(y-gy)*.06;rg.style.transform=`translate(${rx}px,${ry}px)`;gl.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.card,input,textarea').forEach(el=>{el.addEventListener('mouseenter',()=>rg.classList.add('h'));el.addEventListener('mouseleave',()=>rg.classList.remove('h'))});
+document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}));
+const pt=document.querySelector('.pt');
+addEventListener('mousemove',e=>{pt.style.setProperty('--px',e.clientX/innerWidth-.5);pt.style.setProperty('--py',e.clientY/innerHeight-.5)});
+}
+</script>
+</body>
+</html>
