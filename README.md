@@ -1,11 +1,29 @@
-<div align="center">
+# Ayesha Naaz — Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal developer portfolio for **Ayesha Naaz**, AI + Full-Stack Developer, showcasing full-stack web applications, AI-assisted systems, technical skills, experience, and interactive Q&A.
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Framework:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS v4
+- **Motion & Icons:** Motion (`motion/react`), Lucide React
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Running Locally
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+The development server starts on `http://localhost:3000`. No API keys or environment variables are required—the contact form opens the visitor's default email app with recipient, subject, and message prefilled.
+
+## Editing Content
+
+All portfolio copy, skills, experience entries, projects, education, achievements, and Q&A items live in `src/data/portfolioData.ts`. Edit that file directly to update any text, links, or project details.
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub.
+2. Import the project in [Vercel](https://vercel.com/) (framework preset: **Vite**).
+3. Build command: `npm run build` · Output directory: `dist`.
+4. Deploy—no environment variables are required.
